@@ -1,13 +1,10 @@
 /*! purgecss start ignore */
 html {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
+  background-color: white;
 }
 
 html.dark {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  min-height: 100vh;
+  @apply text-dark-high-emphasis bg-dark-surface min-h-screen;
 }
 
 html.transitioning-color-scheme,
@@ -33,11 +30,11 @@ html.transitioning-color-scheme * {
     border: 2px solid var(--color-gray-200);
   }
   .dark ::-webkit-scrollbar {
-    background-color: var(--bg-surface);
+    background-color: var(--color-gray-800);
   }
   .dark ::-webkit-scrollbar-thumb {
-    border: 2px solid var(--bg-surface);
-    background-color: var(--border-strong);
+    border: 2px solid var(--color-gray-800);
+    background-color: var(--color-gray-400);
   }
 }
 
@@ -79,16 +76,11 @@ html.transitioning-color-scheme * {
 }
 
 .markdown a {
-  color: var(--accent);
-  font-weight: 600;
+  @apply font-semibold text-blue-600;
 }
 
 .dark .markdown a {
-  color: var(--accent-glow);
-}
-
-.markdown a:hover {
-  color: var(--accent-strong);
+  color: #a9c5ea;
 }
 
 .markdown strong a,
@@ -116,15 +108,11 @@ html.transitioning-color-scheme * {
 }
 
 .markdown blockquote {
-  border-left: 4px solid var(--border-strong);
-  padding-right: 1rem;
-  padding-left: 1rem;
-  color: var(--text-secondary);
+  @apply border-l-4 border-gray-300 pr-4 pl-4 text-base text-gray-600;
 }
 
 .dark .markdown blockquote {
-  color: var(--text-secondary);
-  border-left-color: var(--border-strong);
+  @apply text-dark-high-emphasis border-dark-med-emphasis;
 }
 
 .markdown code.inline-code {
@@ -148,9 +136,7 @@ html.transitioning-color-scheme * {
 }
 
 .markdown code.inline-code {
-  @apply inline rounded-sm px-1 py-0.5 font-mono;
-  background-color: var(--bg-surface-alt);
-  color: var(--text-primary);
+  @apply inline rounded-sm bg-gray-200 px-1 py-0.5 font-mono dark:bg-gray-800;
 }
 
 .markdown table:not(.no-markdown) {
@@ -239,13 +225,11 @@ html.transitioning-color-scheme * {
 
 .markdown ol > li:before {
   content: counters(number, '.') '.';
-  margin-right: 0.5rem;
-  font-weight: 600;
-  color: var(--accent);
+  @apply mr-2 font-semibold text-blue-600;
 }
 
 .dark .markdown ol > li:before {
-  color: var(--accent-glow);
+  @apply text-blue-300;
 }
 
 .markdown kbd {
@@ -254,7 +238,7 @@ html.transitioning-color-scheme * {
 
 /* Override pygments style background color. */
 .markdown .highlight pre {
-  background-color: var(--bg-surface-alt) !important;
+  @apply bg-gray-100!;
 }
 
 .spoiler-body > pre {

@@ -7,66 +7,56 @@ export const Feature = ({
   title,
   blobClasses,
   feature,
-  featurePosition,
-  fade = 'right',
   children,
+  classes
 }: {
   icon: React.ElementType;
   iconClasses: string;
   title: string;
   blobClasses: string;
   feature: JSX.Element;
-  featurePosition: 'left' | 'right';
-  fade?: 'none' | 'right';
   children: React.ReactNode;
+  classes:string;
 }): JSX.Element => {
   return (
-    <div className="ui-card relative overflow-hidden p-5 sm:p-6 md:p-8">
-      <div
-        className={classNames(
-          'relative text-center md:text-left',
-          featurePosition === 'left' ? 'sm:pr-1' : 'sm:pl-1'
-        )}
-      >
-        <div>
-          <div
-            className={classNames(
-              'mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br text-white md:mx-0',
-              iconClasses
-            )}
-          >
-            <Icon className="h-6 w-6" />
-          </div>
+    <div className={classNames(
+        "flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white/50 p-6 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 md:p-10",
+        classes // This is your extra variable or prop
+      )}> 
+      {/* Top Section: Icon, Title, and Description */}
+      <div className="mb-8 max-w-2xl">
+        <div
+          className={classNames(
+            'mb-6 flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-lg',
+            iconClasses
+          )}
+        >
+          <Icon className="h-6 w-6" />
         </div>
-        <h3 className="text-xl font-bold text-gray-900 md:text-3xl dark:text-gray-100">
+        
+        <h3 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl dark:text-gray-100">
           {title}
         </h3>
-        <p className="mt-2 text-gray-600 md:mt-4 md:text-lg dark:text-gray-300">
+        
+        <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
           {children}
         </p>
+      </div>
 
-        <div className="relative mt-6">
-          <div className="relative z-10">{feature}</div>
-
-          <div
-            className={classNames(
-              'pointer-events-none absolute -bottom-6 h-24 w-48 transform-gpu rounded-full opacity-[35%] blur-2xl',
-              featurePosition === 'left' ? '-right-6' : '-left-6',
-              blobClasses
-            )}
-          />
+      {/* Bottom Section: The "Feature" Image/Component */}
+      <div className="relative mt-auto">
+        {/* The Glow Effect behind the image */}
+        <div
+          className={classNames(
+            'absolute inset-0 -top-10 transform-gpu rounded-full opacity-[20%] blur-3xl',
+            blobClasses
+          )}
+        />
+        
+        {/* The actual feature content (image, code, etc.) */}
+        <div className="relative z-10 w-full overflow-hidden rounded-xl border border-gray-200/50 dark:border-white/10 shadow-2xl">
+          {feature}
         </div>
-
-        {fade !== 'none' && (
-          <div
-            className={classNames(
-              'pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-linear-to-t from-white dark:from-gray-900 to-transparent',
-              featurePosition === 'left'
-                ? 'from-white dark:from-gray-900'
-                : 'from-white dark:from-gray-900'
-            )}
-          />
-        )}
       </div>
     </div>
   );

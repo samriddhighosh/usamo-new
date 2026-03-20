@@ -1,66 +1,66 @@
 .assignment-progress-dark div {
-  border-color: var(--assignment-border) !important;
+  border-color: #6b7280 !important;
 }
 
 .assignment-progress-dark .react-grid-Container,
 .assignment-progress-dark .react-grid-Main {
-  outline-color: var(--assignment-outline);
+  outline-color: #e5e7eb;
 }
 
 .assignment-progress-dark .react-grid-Canvas {
-  background-color: var(--assignment-canvas);
+  background-color: #374151;
 }
 
 .assignment-progress-dark .react-grid-Header,
 .assignment-progress-dark .react-grid-HeaderCell {
-  background-color: var(--assignment-header);
+  background-color: #1f2937;
 }
 
 .assignment-progress-dark .react-grid-Row div[value] {
-  background-color: var(--assignment-row);
+  background-color: #374151;
 }
 .assignment-progress-dark .react-grid-Row:hover div[value] {
-  background-color: var(--assignment-row-hover);
+  background-color: #4b5563;
 }
 .assignment-progress-light .react-grid-Row div[value='✓'] {
-  background-color: var(--assignment-ok) !important;
+  background-color: #bbf7d0 !important; /* tailwind green-200 */
 }
 .assignment-progress-light .react-grid-Row:hover div[value='✓'] {
-  background-color: var(--assignment-ok-hover) !important;
+  background-color: #dcfce7 !important; /* tailwind green-100 */
 }
 .assignment-progress-dark .react-grid-Row div[value='✓'] {
-  background-color: var(--assignment-ok) !important;
+  background-color: #065f46 !important; /* tailwind green-700 */
 }
 .assignment-progress-dark .react-grid-Row:hover div[value='✓'] {
-  background-color: var(--assignment-ok-hover) !important;
+  background-color: #047857 !important; /* tailwind green-500 */
 }
 
 .assignment-progress-light .react-grid-Row div[value='IP'] {
-  background-color: var(--assignment-ip) !important;
+  background-color: #fef08a !important;
 }
 .assignment-progress-light .react-grid-Row:hover div[value='IP'] {
-  background-color: var(--assignment-ip-hover) !important;
+  background-color: #fef9c3 !important;
 }
 .assignment-progress-dark .react-grid-Row div[value='IP'] {
-  background-color: var(--assignment-ip) !important;
+  background-color: #d97706 !important;
 }
 .assignment-progress-dark .react-grid-Row:hover div[value='IP'] {
-  background-color: var(--assignment-ip-hover) !important;
+  background-color: #f59e0b !important;
 }
 
 .assignment-progress-light .react-grid-Row div[value='-'],
 .assignment-progress-light .react-grid-Row div[value='--'] {
-  background-color: var(--assignment-dash) !important;
+  background-color: #bfdbfe !important;
 }
 .assignment-progress-light .react-grid-Row:hover div[value='-'],
 .assignment-progress-light .react-grid-Row:hover div[value='--'] {
-  background-color: var(--assignment-dash-hover) !important;
+  background-color: #dbeafe !important;
 }
 .assignment-progress-dark .react-grid-Row div[value='-'],
 .assignment-progress-dark .react-grid-Row div[value='--'] {
-  background-color: var(--assignment-dash) !important;
+  background-color: #1d4ed8 !important;
 }
 .assignment-progress-dark .react-grid-Row:hover div[value='-'],
 .assignment-progress-dark .react-grid-Row:hover div[value='--'] {
-  background-color: var(--assignment-dash-hover) !important;
+  background-color: #2563eb !important;
 }

@@ -42,11 +42,11 @@ export default function TopNavigationBar({
   redirectToDashboard = false,
 }) {
   const currentUser = useCurrentUser();
-  const contestsUrl = 'https://contests.usamoguide.com/';
   const signOut = useSignOutAction();
   const isLoaded = useIsUserDataLoaded();
   const { signIn } = useSignIn();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [isContactUsActive, setIsContactUsActive] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const resources = [
@@ -61,13 +61,6 @@ export default function TopNavigationBar({
       description: 'Official statements and solutions for AMC/AIME/USAMO.',
       href: 'https://artofproblemsolving.com/wiki/index.php/Main_Page',
       icon: TerminalIcon,
-    },
-    {
-      name: 'USAMO Contests',
-      description:
-        'Live contests, archives, and contest-specific features on our contests platform.',
-      href: contestsUrl,
-      icon: ChartBarIcon,
     },
     {
       name: 'MAA Competitions',
@@ -125,33 +118,35 @@ export default function TopNavigationBar({
     <>
       {!hidePromoBar && (
         <>
-          <Banner
-            text="Join the USAMO Guide Discord Server. Regular updates are posted there."
-            action="Let me Join!"
-            link="https://discord.gg/X2zx6u53XH"
-          />
+          {/* <Banner
+            text="Join the USAMO Guide study cohort. Weekly problem sessions are live."
+            action="Learn more"
+            link="/groups"
+          /> */}
         </>
       )}
 
       <nav
         className={classNames(
-          //!transparent && 'nav-surface',
-          'relative',
-          !hidePromoBar && 'nav-with-banner'
+          !transparent && 'bg-transparent shadow-sm border-amber-200',
+          'relative'
         )}
       >
-        <div className="mx-auto max-w-7xl px-2 sm:px-4 lg:px-8">
+        <div className="mx-auto py-4 px-4 sm:px-6 lg:px-8 w-7/8">
           <div className="flex h-16 justify-between">
             <div className="flex px-2 lg:px-0">
-              <Link
+              {/* <Link
                 to={linkLogoToIndex ? '/' : '/dashboard'}
                 state={{ redirect: redirectToDashboard }}
                 className="flex shrink-0 items-center"
               >
-                <div className="h-8 sm:h-9">
+                <div className="block sm:hidden">
+                  <LogoSquare className="h-10 w-10" />
+                </div>
+                <div className={'hidden h-9 sm:block'}>
                   <Logo />
                 </div>
-              </Link>
+              </Link> */}
               <div className={`hidden space-x-8 lg:ml-8 lg:flex`}>
                 <SectionsDropdown currentSection={currentSection} />
                 <Link
@@ -164,14 +159,17 @@ export default function TopNavigationBar({
                 >
                   Problems
                 </Link>
-                <a
-                  href={contestsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="dark:text-dark-high-emphasis inline-flex items-center border-b-2 border-transparent px-1 text-base leading-6 font-medium text-gray-500 transition hover:border-gray-300 hover:text-gray-900 focus:border-gray-300 focus:text-gray-900 focus:outline-hidden dark:hover:border-gray-500 dark:focus:border-gray-500"
+                <Link
+                  to="/contests/"
+                  getProps={({ isCurrent }) => ({
+                    className: isCurrent
+                      ? 'inline-flex items-center px-1 pt-0.5 border-b-2 border-blue-500 dark:border-blue-700 text-base font-medium leading-6 text-gray-900 dark:text-dark-high-emphasis focus:outline-hidden focus:border-blue-700 dark:focus:border-blue-500 transition'
+                      : 'inline-flex items-center px-1 pt-0.5 border-b-2 border-transparent text-base font-medium leading-6 text-gray-500 hover:text-gray-900 hover:border-gray-300  focus:outline-hidden focus:text-gray-900 focus:border-gray-300 dark:text-dark-high-emphasis dark:hover:border-gray-500 dark:focus:border-gray-500 transition',
+                  })}
                 >
                   Contests
-                </a>
+                </Link>
+
                 <Popover className="h-full">
                   <PopoverButton
                     className={classNames(
@@ -193,7 +191,27 @@ export default function TopNavigationBar({
                     className="absolute left-1/2 z-20 -mt-2 hidden w-screen max-w-md -translate-x-1/2 transform px-2 shadow-lg transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[enter]:ease-out data-[leave]:duration-150 data-[leave]:ease-in sm:px-0 md:block lg:max-w-3xl"
                   >
                     <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5">
-                      <div className="relative grid gap-6 bg-white px-5 py-6 sm:gap-8 sm:p-8 lg:grid-cols-2 dark:bg-[#0D0D0D]">
+                      <div className="relative grid gap-6 bg-white px-5 py-6 sm:gap-8 sm:p-8 lg:grid-cols-2 dark:bg-gray-800">
+                        <Link
+                          to="/groups/"
+                          className="-m-3 flex items-start rounded-lg p-3 transition duration-150 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-blue-500 text-white sm:h-12 sm:w-12">
+                            <UserGroupIcon
+                              className="h-6 w-6"
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <div className="ml-4">
+                            <p className="dark:text-dark-high-emphasis text-base font-medium text-gray-900">
+                              Groups
+                            </p>
+                            <p className="dark:text-dark-med-emphasis mt-1 text-sm text-gray-500">
+                              A Learning Management System fully integrated with
+                              the USAMO Guide.
+                            </p>
+                          </div>
+                        </Link>
                         {resources.map(item => (
                           <a
                             key={item.name}
@@ -225,15 +243,15 @@ export default function TopNavigationBar({
                     </div>
                   </PopoverPanel>
                 </Popover>
-                <Link
-                  to="/contact-us"
-                  className="dark:text-dark-high-emphasis inline-flex items-center border-b-2 border-transparent px-1 text-base leading-6 font-medium text-gray-500 transition hover:border-gray-300 hover:text-gray-900 focus:border-gray-300 focus:text-gray-900 focus:outline-hidden dark:hover:border-gray-500 dark:focus:border-gray-500"
+                <button
+                  className="dark:text-dark-high-emphasis inline-flex cursor-pointer items-center border-b-2 border-transparent px-1 text-base leading-6 font-medium text-gray-500 transition hover:border-gray-300 hover:text-gray-900 focus:border-gray-300 focus:text-gray-900 focus:outline-hidden dark:hover:border-gray-500 dark:focus:border-gray-500"
+                  onClick={() => setIsContactUsActive(true)}
                 >
                   Contact Us
-                </Link>
+                </button>
               </div>
             </div>
-            <div
+            {/* <div
               className={`flex flex-1 items-center justify-end px-2 lg:ml-6 lg:px-0`}
             >
               <button
@@ -248,7 +266,7 @@ export default function TopNavigationBar({
 
                 <span className="ml-2 font-medium">Search</span>
               </button>
-            </div>
+            </div> */}
             <div className="flex items-center lg:hidden">
               {/* Mobile menu button */}
               <button
@@ -304,13 +322,13 @@ export default function TopNavigationBar({
                 <>
                   <button
                     onClick={() => signIn()}
-                    className="dark:text-dark-high-emphasis relative inline-flex items-center rounded-md border border-transparent px-2 py-1 text-base leading-6 font-medium text-gray-500 hover:text-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                    className="!text-[15px] inline-block font-bold text-lg bg-white px-4 py-1 my-1 md:px-6 md:py-3 rounded-[130px] text-gray-900 relative"
                   >
                     Login
                   </button>
 
                   {/* Settings button */}
-                  <Link
+                  {/* <Link
                     to="/settings"
                     className="dark:text-dark-med-emphasis dark:hover:text-dark-high-emphasis rounded-full border-2 border-transparent p-1 text-gray-400 transition hover:text-gray-300 focus:bg-gray-100 focus:text-gray-500 focus:outline-hidden dark:focus:bg-gray-700"
                     aria-label="Settings"
@@ -335,7 +353,7 @@ export default function TopNavigationBar({
                         d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
                       />
                     </svg>
-                  </Link>
+                  </Link> */}
                 </>
               )}
             </div>
@@ -416,22 +434,8 @@ export default function TopNavigationBar({
                   </span>
                 </Link>
                 <a
-                  href={contestsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group -m-3 flex items-center rounded-md p-3 hover:bg-gray-100 dark:hover:bg-gray-700"
-                >
-                  <ChartBarIcon
-                    className="h-6 w-6 shrink-0 text-gray-600 dark:group-hover:text-gray-400"
-                    aria-hidden="true"
-                  />
-                  <span className="ml-3 text-base font-medium text-gray-700 dark:text-gray-300">
-                    Contests
-                  </span>
-                </a>
-                <Link
-                  to="/contact-us"
-                  className="group -m-3 flex items-center rounded-md p-3 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  className="group -m-3 flex cursor-pointer items-center rounded-md p-3 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  onClick={() => setIsContactUsActive(true)}
                 >
                   <ChatAltIcon
                     className="float-left h-6 w-6 text-gray-600 dark:group-hover:text-gray-400"
@@ -440,7 +444,7 @@ export default function TopNavigationBar({
                   <span className="ml-3 text-base font-medium text-gray-700 dark:text-gray-300">
                     Contact Us
                   </span>
-                </Link>
+                </a>
                 <Link
                   key="Settings"
                   to="/settings"
@@ -486,6 +490,11 @@ export default function TopNavigationBar({
           </div>
         </div>
       </nav>
+{/* 
+      <ContactUsSlideover
+        isOpen={isContactUsActive}
+        onClose={() => setIsContactUsActive(false)}
+      /> */}
 
       <SearchModal
         isOpen={isSearchOpen}
